@@ -5,8 +5,37 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:A4._2_MonsonisAlvaro_BObjetoNegocio"
         mc:Ignorable="d"
-        Title="Superheroes" Height="450" Width="800">
+        Title="Superheroes" Height="450" Width="800"
+        MinHeight="300" MinWidth="300">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="32"></Setter>
+            <Setter Property="Height" Value="32"></Setter>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="32"/>
+            <Setter Property="FontWeight" Value="Bold"></Setter>
+        </Style>
+    </Window.Resources>
     <Grid>
-
+        <Grid RowDefinitions="Auto,*,Auto">
+            <DockPanel Grid.Row="0" LastChildFill="False">
+                <Label DockPanel.Dock="Left" x:Name="HeroNameText" Content="{Binding Path=Nombre}" ></Label>
+                <StackPanel Height="32" DockPanel.Dock="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                    <Image Source="Assets/xmen.png"/>
+                    <Image Source="Assets/avengers.png"/>
+                </StackPanel>
+            </DockPanel>
+            <Image x:Name="HeroImage" Grid.Row="1" Source="{Binding Path=ImagenRuta}"/>
+            <StackPanel HorizontalAlignment="Center" Grid.Row="2" Orientation="Horizontal">
+                <Button Click="PreviosPage">
+                    <Image FlowDirection="LeftToRight" Source="Assets/arrow.png"></Image>
+                </Button>
+                <TextBlock x:Name="PageNumberText">0/0 </TextBlock>
+                <Button Click="NextPage">
+                    <Image FlowDirection="RightToLeft" Source="Assets/arrow.png"></Image>
+                </Button>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>
