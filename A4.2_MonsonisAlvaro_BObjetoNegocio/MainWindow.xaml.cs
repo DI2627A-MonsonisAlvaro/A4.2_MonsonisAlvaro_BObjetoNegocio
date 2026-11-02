@@ -34,6 +34,8 @@ public partial class MainWindow : Window
     {
         HeroNameText.DataContext = ctx;
         HeroImage.DataContext = ctx;
+        XMenImage.DataContext = ctx;
+        AvengersImage.DataContext = ctx;
         
         PageNumberText.Text = $"{_selectedIndex + 1}/{_superheroes.Count}";
     }

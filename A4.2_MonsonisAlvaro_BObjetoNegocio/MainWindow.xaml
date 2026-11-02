@@ -4,10 +4,12 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:A4._2_MonsonisAlvaro_BObjetoNegocio"
+        xmlns:converters="clr-namespace:A4._2_MonsonisAlvaro_BObjetoNegocio.Converters"
         mc:Ignorable="d"
         Title="Superheroes" Height="450" Width="800"
         MinHeight="300" MinWidth="300">
     <Window.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
         <Style TargetType="Button">
             <Setter Property="Width" Value="32"></Setter>
             <Setter Property="Height" Value="32"></Setter>
@@ -22,8 +24,12 @@
             <DockPanel Grid.Row="0" LastChildFill="False">
                 <Label DockPanel.Dock="Left" x:Name="HeroNameText" Content="{Binding Path=Nombre}" ></Label>
                 <StackPanel Height="32" DockPanel.Dock="Right" VerticalAlignment="Center" Orientation="Horizontal">
-                    <Image Source="Assets/xmen.png"/>
-                    <Image Source="Assets/avengers.png"/>
+                    <Image x:Name="XMenImage" Source="Assets/xmen.png"
+                           Visibility="{Binding Path=Xmen, 
+                                                Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    <Image x:Name="AvengersImage" Source="Assets/avengers.png"
+                           Visibility="{Binding Path=Vengador, 
+                                                Converter={StaticResource BoolToVisibilityConverter}}"/>
                 </StackPanel>
             </DockPanel>
             <Image x:Name="HeroImage" Grid.Row="1" Source="{Binding Path=ImagenRuta}"/>
