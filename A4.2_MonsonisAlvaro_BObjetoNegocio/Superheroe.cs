@@ -1,10 +1,12 @@
-    public class Superheroe
+    using CommunityToolkit.Mvvm.ComponentModel;
+
+    public partial class Superheroe : ObservableObject
     {
-        public string Nombre { get; set; }
-        public string ImagenRuta { get; set; }
-        public bool Vengador { get; set; }
-        public bool Xmen { get; set; }
-        public bool Heroe { get; set; }
+        [ObservableProperty] private string? _nombre;
+        [ObservableProperty] private string? _imagenRuta;
+        [ObservableProperty] private bool _vengador;
+        [ObservableProperty] private bool _xmen;
+        [ObservableProperty] private bool _heroe;
 
         public Superheroe()
         {
